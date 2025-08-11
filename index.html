@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chirag Gupta - Profile</title>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: #0d0d0d;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        .profile-container {
+            padding: 50px;
+            max-width: 600px;
+            margin: auto;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            box-shadow: 0 0 20px yellow;
+        }
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid yellow;
+            box-shadow: 0 0 15px yellow;
+        }
+        h1 { color: yellow; }
+        p { color: #f5f5f5; }
+        .social-links a { display: inline-block; margin: 10px; }
+        .social-links img { width: 50px; transition: transform 0.3s, filter 0.3s; }
+        .social-links img:hover { transform: scale(1.2); filter: drop-shadow(0 0 10px yellow); }
+        .upi-btn {
+            background: yellow;
+            color: black;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 15px yellow;
+            border: none;
+            margin-top: 10px;
+        }
+        .upi-btn:hover {
+            background: black;
+            color: yellow;
+        }
+        .book-btn {
+            background: yellow;
+            color: black;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: 0 0 15px yellow;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        .book-btn:hover {
+            background: black;
+            color: yellow;
+        }
+        .contact-email {
+            position: fixed;
+            top: 10px;
+            left: 15px;
+            color: yellow;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 6px 12px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px yellow;
+        }
+        .contact-email a {
+            color: yellow;
+            text-decoration: none;
+        }
+        .contact-email a:hover {
+            text-decoration: underline;
+        }
+
+        /* Popup styles */
+        .upi-popup {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            align-items: center;
+            justify-content: center;
+            animation: fadeOut 0.3s forwards;
+        }
+        .upi-popup.show {
+            display: flex;
+            animation: fadeIn 0.3s forwards;
+        }
+        .upi-popup-content {
+            background: black;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 0 20px yellow;
+            color: yellow;
+            max-width: 300px;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideUp 0.4s forwards;
+        }
+        .upi-popup.show .upi-popup-content {
+            animation: slideUp 0.4s forwards;
+        }
+        .upi-popup-content h2 {
+            margin-bottom: 10px;
+        }
+        .copy-btn {
+            background: yellow;
+            color: black;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .copy-btn:hover {
+            background: black;
+            color: yellow;
+            border: 1px solid yellow;
+        }
+        .close-btn {
+            margin-top: 10px;
+            color: #ccc;
+            cursor: pointer;
+            display: block;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div id="particles-js"></div>
+
+<div class="contact-email">
+    <a href="mailto:forstudy6978@gmail.com">📧 forstudy6978@gmail.com</a>
+</div>
+
+<div class="profile-container">
+    <img src="profile.jpg" alt="Chirag Gupta" class="profile-pic">
+    <h1>Chirag Gupta</h1>
+    <p>17-year-old Entrepreneur & Digital Creator.<br>
+       Loves business deals and meaningful interactions.</p>
+
+    <div class="social-links">
+        <a href="https://www.instagram.com/the_17th_click" target="_blank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
+        </a>
+        <a href="https://discord.gg/psA6WZxA" target="_blank">
+            <img src="discord.png" alt="Discord">
+        </a>
+        <a href="https://t.me/Chirag_gupta6067" target="_blank">
+            <img src="telegram.png" alt="Telegram">
+        </a>
+        <button class="upi-btn" onclick="openUpiPopup()">FamPay UPI</button>
+    </div>
+
+    <a href="booking.html" class="book-btn">📅 Book a Meeting Now</a>
+</div>
+
+<!-- UPI Popup -->
+<div class="upi-popup" id="upiPopup">
+    <div class="upi-popup-content">
+        <h2>FamPay UPI ID</h2>
+        <p id="upiId">chiraggupta2008@fam</p>
+        <button class="copy-btn" onclick="copyUpi()">Copy</button>
+        <span class="close-btn" onclick="closeUpiPopup()">❌ Close</span>
+    </div>
+</div>
+
+<script>
+particlesJS("particles-js", {
+  "particles": {
+    "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+    "color": { "value": "#FFD700" },
+    "shape": { "type": "circle" },
+    "opacity": { "value": 0.6 },
+    "size": { "value": 3 },
+    "line_linked": { "enable": true, "distance": 150, "color": "#FFD700", "opacity": 0.4, "width": 1 },
+    "move": { "enable": true, "speed": 3 }
+  }
+});
+
+function openUpiPopup() {
+    const popup = document.getElementById("upiPopup");
+    popup.classList.add("show");
+}
+
+function closeUpiPopup() {
+    const popup = document.getElementById("upiPopup");
+    popup.classList.remove("show");
+    setTimeout(() => { popup.style.display = "none"; }, 300);
+}
+
+function copyUpi() {
+    const upiText = document.getElementById("upiId").textContent;
+    navigator.clipboard.writeText(upiText).then(() => {
+        alert("UPI ID copied: " + upiText);
+    });
+}
+</script>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '6ce462632ba60f872071ebdc287d33a2',
+		'format' : 'iframe',
+		'height' : 60,
+		'width' : 468,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/6ce462632ba60f872071ebdc287d33a2/invoke.js"></script>
+
+</body>
+</html>
